@@ -60,6 +60,7 @@ LOG_LEVEL = "INFO"  # DEBUG, INFO, WARNING, ERROR
 # Entity Configuration
 # =============================================================================
 # 要导入的实体列表（可以根据需要选择性导入）
+<<<<<<< HEAD
 # 建议导入顺序：先导入基础实体，最后导入works（因为works引用其他表）
 ENTITIES_TO_IMPORT = [
     # 基础实体（无依赖）
@@ -72,4 +73,9 @@ ENTITIES_TO_IMPORT = [
     "topics",
     # 核心实体（依赖其他表）
     "works",  # 必须最后导入，因为works引用所有其他表
+=======
+ENTITIES_TO_IMPORT = [
+    "funders",
+    "topics"
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 ]

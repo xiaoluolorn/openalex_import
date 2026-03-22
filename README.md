@@ -7,7 +7,11 @@
 ```
 openalex_import/
 ├── config.py           # 配置文件
+<<<<<<< HEAD
 ├── schema.sql          # 数据库表结构（完整版）
+=======
+├── schema.sql          # 数据库表结构
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 ├── import_openalex.py  # 主导入脚本
 ├── requirements.txt    # Python依赖
 └── README.md          # 本文件
@@ -71,11 +75,19 @@ DB_CONFIG = {
     "port": 5432,
     "database": "openalex",
     "user": "postgres",
+<<<<<<< HEAD
     "password": "xiaoluo0204"  # ← 修改这里
 }
 
 # 修改OpenAlex数据路径
 OPENALEX_DATA_PATH = "\\192.168.31.125\openalex\data"  # ← 修改为你的数据路径
+=======
+    "password": "你的密码"  # ← 修改这里
+}
+
+# 修改OpenAlex数据路径
+OPENALEX_DATA_PATH = "/path/to/openalex"  # ← 修改为你的数据路径
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 ```
 
 ## 使用方法
@@ -86,6 +98,7 @@ OPENALEX_DATA_PATH = "\\192.168.31.125\openalex\data"  # ← 修改为你的数�
 python import_openalex.py --init-db
 ```
 
+<<<<<<< HEAD
 这将创建所有必要的表和索引，包括：
 - 基础实体表（author, institution, source, publisher, funder, concept, topic）
 - 关系表（work_author, work_concept, work_topic, work_location, work_reference, work_grant等）
@@ -93,6 +106,9 @@ python import_openalex.py --init-db
 - 聚合视图（work_detail, citation）
 - 层次分类表（domain, field, subfield及其关系）
 - 规范化查找表（country, work_type, oa_status等）
+=======
+这将创建所有必要的表和索引。
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 
 ### 2. 导入数据
 
@@ -151,6 +167,7 @@ python import_openalex.py --entity authors --data-path /custom/path/to/openalex
 
 每个 `.gz` 文件包含多行JSON，每行是一个独立的JSON对象。
 
+<<<<<<< HEAD
 ## 数据库结构
 
 本工具创建的数据库结构基于CWTS OpenAlex数据库设计，包含以下主要组件：
@@ -216,6 +233,8 @@ python import_openalex.py --entity authors --data-path /custom/path/to/openalex
 ### 导入日志
 - `import_log` - 导入日志
 
+=======
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 ## 性能优化
 
 1. **调整批处理大小**（config.py）：
@@ -257,6 +276,7 @@ SELECT a.display_name, a.works_count, a.cited_by_count
 FROM author a
 ORDER BY a.cited_by_count DESC
 LIMIT 20;
+<<<<<<< HEAD
 
 -- 查询引用关系
 SELECT 
@@ -308,6 +328,8 @@ WHERE w.publication_year = 2023
 GROUP BY i1.display_name, i2.display_name
 ORDER BY collaboration_count DESC
 LIMIT 20;
+=======
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 ```
 
 ## 故障排除

@@ -2,6 +2,7 @@
 -- OpenAlex PostgreSQL Database Schema
 -- Based on CWTS OpenAlex Database Structure
 -- Adapted for PostgreSQL
+<<<<<<< HEAD
 -- Complete Implementation
 -- =============================================================================
 
@@ -255,6 +256,21 @@ CREATE INDEX IF NOT EXISTS idx_field_subfield_subfield_id ON field_subfield(subf
 -- =============================================================================
 
 -- Author
+=======
+-- =============================================================================
+
+-- 创建数据库（如果不存在）
+-- CREATE DATABASE openalex;
+
+-- 使用数据库
+-- \c openalex;
+
+-- =============================================================================
+-- 基础实体表
+-- =============================================================================
+
+-- 作者表
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS author (
     author_id BIGINT PRIMARY KEY,
     display_name TEXT,
@@ -271,11 +287,20 @@ CREATE TABLE IF NOT EXISTS author (
     updated_date TIMESTAMP WITH TIME ZONE,
     created_date TIMESTAMP WITH TIME ZONE
 );
+<<<<<<< HEAD
 CREATE INDEX IF NOT EXISTS idx_author_orcid ON author(orcid);
 CREATE INDEX IF NOT EXISTS idx_author_openalex_id ON author(openalex_id);
 CREATE INDEX IF NOT EXISTS idx_author_scopus_id ON author(scopus_id);
 
 -- Author alternative name
+=======
+
+CREATE INDEX idx_author_orcid ON author(orcid);
+CREATE INDEX idx_author_openalex_id ON author(openalex_id);
+CREATE INDEX idx_author_scopus_id ON author(scopus_id);
+
+-- 作者替代名称
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS author_alternative_name (
     author_id BIGINT NOT NULL,
     alternative_name_seq SMALLINT NOT NULL,
@@ -284,7 +309,11 @@ CREATE TABLE IF NOT EXISTS author_alternative_name (
     FOREIGN KEY (author_id) REFERENCES author(author_id)
 );
 
+<<<<<<< HEAD
 -- Institution
+=======
+-- 机构表
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS institution (
     institution_id BIGINT PRIMARY KEY,
     display_name TEXT,
@@ -305,11 +334,20 @@ CREATE TABLE IF NOT EXISTS institution (
     updated_date TIMESTAMP WITH TIME ZONE,
     created_date TIMESTAMP WITH TIME ZONE
 );
+<<<<<<< HEAD
 CREATE INDEX IF NOT EXISTS idx_institution_ror_id ON institution(ror_id);
 CREATE INDEX IF NOT EXISTS idx_institution_country ON institution(country_code);
 CREATE INDEX IF NOT EXISTS idx_institution_openalex_id ON institution(openalex_id);
 
 -- Institution alternative name
+=======
+
+CREATE INDEX idx_institution_ror_id ON institution(ror_id);
+CREATE INDEX idx_institution_country ON institution(country_code);
+CREATE INDEX idx_institution_openalex_id ON institution(openalex_id);
+
+-- 机构替代名称
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS institution_alternative_name (
     institution_id BIGINT NOT NULL,
     alternative_name_seq SMALLINT NOT NULL,
@@ -318,7 +356,11 @@ CREATE TABLE IF NOT EXISTS institution_alternative_name (
     FOREIGN KEY (institution_id) REFERENCES institution(institution_id)
 );
 
+<<<<<<< HEAD
 -- Source
+=======
+-- 来源（期刊/会议）表
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS source (
     source_id BIGINT PRIMARY KEY,
     display_name TEXT,
@@ -338,6 +380,7 @@ CREATE TABLE IF NOT EXISTS source (
     mag_id BIGINT,
     wikidata_id VARCHAR(50),
     fatcat_id VARCHAR(50),
+<<<<<<< HEAD
     country_code VARCHAR(2),
     apc_usd INTEGER,
     updated_date TIMESTAMP WITH TIME ZONE,
@@ -390,6 +433,17 @@ CREATE TABLE IF NOT EXISTS source_apc_price (
 CREATE INDEX IF NOT EXISTS idx_source_apc_price_currency ON source_apc_price(currency);
 
 -- Publisher
+=======
+    updated_date TIMESTAMP WITH TIME ZONE,
+    created_date TIMESTAMP WITH TIME ZONE
+);
+
+CREATE INDEX idx_source_issn_l ON source(issn_l);
+CREATE INDEX idx_source_openalex_id ON source(openalex_id);
+CREATE INDEX idx_source_publisher ON source(publisher);
+
+-- 出版商表
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS publisher (
     publisher_id BIGINT PRIMARY KEY,
     display_name TEXT,
@@ -404,9 +458,16 @@ CREATE TABLE IF NOT EXISTS publisher (
     updated_date TIMESTAMP WITH TIME ZONE,
     created_date TIMESTAMP WITH TIME ZONE
 );
+<<<<<<< HEAD
 CREATE INDEX IF NOT EXISTS idx_publisher_parent ON publisher(parent_publisher);
 
 -- Funder
+=======
+
+CREATE INDEX idx_publisher_parent ON publisher(parent_publisher);
+
+-- 资助者表
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS funder (
     funder_id BIGINT PRIMARY KEY,
     display_name TEXT,
@@ -427,6 +488,7 @@ CREATE TABLE IF NOT EXISTS funder (
     updated_date TIMESTAMP WITH TIME ZONE,
     created_date TIMESTAMP WITH TIME ZONE
 );
+<<<<<<< HEAD
 CREATE INDEX IF NOT EXISTS idx_funder_ror_id ON funder(ror_id);
 CREATE INDEX IF NOT EXISTS idx_funder_country ON funder(country_code);
 
@@ -440,6 +502,13 @@ CREATE TABLE IF NOT EXISTS funder_alternative_name (
 );
 
 -- Concept
+=======
+
+CREATE INDEX idx_funder_ror_id ON funder(ror_id);
+CREATE INDEX idx_funder_country ON funder(country_code);
+
+-- 概念表
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS concept (
     concept_id BIGINT PRIMARY KEY,
     display_name TEXT,
@@ -461,10 +530,18 @@ CREATE TABLE IF NOT EXISTS concept (
     updated_date TIMESTAMP WITH TIME ZONE,
     created_date TIMESTAMP WITH TIME ZONE
 );
+<<<<<<< HEAD
 CREATE INDEX IF NOT EXISTS idx_concept_level ON concept(level);
 CREATE INDEX IF NOT EXISTS idx_concept_openalex_id ON concept(openalex_id);
 
 -- Topic
+=======
+
+CREATE INDEX idx_concept_level ON concept(level);
+CREATE INDEX idx_concept_openalex_id ON concept(openalex_id);
+
+-- 主题表
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS topic (
     topic_id VARCHAR(20) PRIMARY KEY,
     display_name TEXT,
@@ -484,6 +561,7 @@ CREATE TABLE IF NOT EXISTS topic (
     updated_date TIMESTAMP WITH TIME ZONE,
     created_date TIMESTAMP WITH TIME ZONE
 );
+<<<<<<< HEAD
 CREATE INDEX IF NOT EXISTS idx_topic_subfield ON topic(subfield_id);
 CREATE INDEX IF NOT EXISTS idx_topic_field ON topic(field_id);
 CREATE INDEX IF NOT EXISTS idx_topic_domain ON topic(domain_id);
@@ -523,6 +601,38 @@ CREATE INDEX IF NOT EXISTS idx_subfield_topic_topic_id ON subfield_topic(topic_i
 -- =============================================================================
 
 -- Work
+=======
+
+
+
+CREATE INDEX idx_topic_subfield ON topic(subfield_id);
+CREATE INDEX idx_topic_field ON topic(field_id);
+CREATE INDEX idx_topic_domain ON topic(domain_id);
+
+-- =============================================================================
+-- 著作（核心表）
+-- =============================================================================
+
+-- 著作类型
+CREATE TABLE IF NOT EXISTS work_type (
+    work_type_id SERIAL PRIMARY KEY,
+    work_type VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- OA状态
+CREATE TABLE IF NOT EXISTS oa_status (
+    oa_status_id SERIAL PRIMARY KEY,
+    oa_status VARCHAR(20) NOT NULL UNIQUE
+);
+
+-- DOI注册机构
+CREATE TABLE IF NOT EXISTS doi_registration_agency (
+    doi_registration_agency_id SERIAL PRIMARY KEY,
+    doi_registration_agency VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- 著作表
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS work (
     work_id BIGINT PRIMARY KEY,
     doi VARCHAR(500),
@@ -571,6 +681,7 @@ CREATE TABLE IF NOT EXISTS work (
     mag_id BIGINT,
     pmid VARCHAR(50),
     pmcid VARCHAR(50),
+<<<<<<< HEAD
     arxiv_id VARCHAR(50),
     doi_registration_agency VARCHAR(50),
     apc_list_currency VARCHAR(3),
@@ -599,11 +710,35 @@ CREATE INDEX IF NOT EXISTS idx_work_language ON work(language);
 -- =============================================================================
 
 -- Work author
+=======
+    arxiv_id VARCHAR(50)
+);
+
+CREATE INDEX idx_work_doi ON work(doi);
+CREATE INDEX idx_work_publication_year ON work(publication_year);
+CREATE INDEX idx_work_type ON work(type);
+CREATE INDEX idx_work_oa_status ON work(oa_status);
+CREATE INDEX idx_work_cited_by_count ON work(cited_by_count);
+CREATE INDEX idx_work_openalex_id ON work(openalex_id);
+CREATE INDEX idx_work_mag_id ON work(mag_id);
+CREATE INDEX idx_work_pmid ON work(pmid);
+CREATE INDEX idx_work_language ON work(language);
+
+-- =============================================================================
+-- 关系表
+-- =============================================================================
+
+-- 著作-作者关系
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS work_author (
     work_id BIGINT NOT NULL,
     author_seq SMALLINT NOT NULL,
     author_id BIGINT NOT NULL,
+<<<<<<< HEAD
     author_position VARCHAR(10),
+=======
+    author_position VARCHAR(20),
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
     is_corresponding BOOLEAN,
     raw_author_name TEXT,
     institutions JSONB,
@@ -612,6 +747,7 @@ CREATE TABLE IF NOT EXISTS work_author (
     FOREIGN KEY (work_id) REFERENCES work(work_id),
     FOREIGN KEY (author_id) REFERENCES author(author_id)
 );
+<<<<<<< HEAD
 CREATE INDEX IF NOT EXISTS idx_work_author_author_id ON work_author(author_id);
 
 -- Work author country
@@ -659,6 +795,12 @@ CREATE TABLE IF NOT EXISTS work_affiliation_institution (
 CREATE INDEX IF NOT EXISTS idx_work_affiliation_institution_institution_id ON work_affiliation_institution(institution_id);
 
 -- Work concept
+=======
+
+CREATE INDEX idx_work_author_author_id ON work_author(author_id);
+
+-- 著作-概念关系
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS work_concept (
     work_id BIGINT NOT NULL,
     concept_seq SMALLINT NOT NULL,
@@ -668,9 +810,16 @@ CREATE TABLE IF NOT EXISTS work_concept (
     FOREIGN KEY (work_id) REFERENCES work(work_id),
     FOREIGN KEY (concept_id) REFERENCES concept(concept_id)
 );
+<<<<<<< HEAD
 CREATE INDEX IF NOT EXISTS idx_work_concept_concept_id ON work_concept(concept_id);
 
 -- Work topic
+=======
+
+CREATE INDEX idx_work_concept_concept_id ON work_concept(concept_id);
+
+-- 著作-主题关系
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS work_topic (
     work_id BIGINT NOT NULL,
     topic_seq SMALLINT NOT NULL,
@@ -681,9 +830,16 @@ CREATE TABLE IF NOT EXISTS work_topic (
     FOREIGN KEY (work_id) REFERENCES work(work_id),
     FOREIGN KEY (topic_id) REFERENCES topic(topic_id)
 );
+<<<<<<< HEAD
 CREATE INDEX IF NOT EXISTS idx_work_topic_topic_id ON work_topic(topic_id);
 
 -- Work location
+=======
+
+CREATE INDEX idx_work_topic_topic_id ON work_topic(topic_id);
+
+-- 著作-来源位置
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS work_location (
     work_id BIGINT NOT NULL,
     location_seq SMALLINT NOT NULL,
@@ -695,15 +851,25 @@ CREATE TABLE IF NOT EXISTS work_location (
     license VARCHAR(50),
     is_accepted BOOLEAN,
     is_published BOOLEAN,
+<<<<<<< HEAD
     is_primary_location BOOLEAN DEFAULT FALSE,
     is_best_oa_location BOOLEAN DEFAULT FALSE,
+=======
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
     PRIMARY KEY (work_id, location_seq),
     FOREIGN KEY (work_id) REFERENCES work(work_id),
     FOREIGN KEY (source_id) REFERENCES source(source_id)
 );
+<<<<<<< HEAD
 CREATE INDEX IF NOT EXISTS idx_work_location_source_id ON work_location(source_id);
 
 -- Work reference
+=======
+
+CREATE INDEX idx_work_location_source_id ON work_location(source_id);
+
+-- 引用关系
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS work_reference (
     work_id BIGINT NOT NULL,
     reference_seq INTEGER NOT NULL,
@@ -711,6 +877,7 @@ CREATE TABLE IF NOT EXISTS work_reference (
     PRIMARY KEY (work_id, reference_seq),
     FOREIGN KEY (work_id) REFERENCES work(work_id)
 );
+<<<<<<< HEAD
 CREATE INDEX IF NOT EXISTS idx_work_reference_cited_work_id ON work_reference(cited_work_id);
 
 -- Work related
@@ -724,6 +891,12 @@ CREATE TABLE IF NOT EXISTS work_related (
 CREATE INDEX IF NOT EXISTS idx_work_related_related_work_id ON work_related(related_work_id);
 
 -- Work grant
+=======
+
+CREATE INDEX idx_work_reference_cited_work_id ON work_reference(cited_work_id);
+
+-- 资助关系
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS work_grant (
     work_id BIGINT NOT NULL,
     grant_seq SMALLINT NOT NULL,
@@ -733,6 +906,7 @@ CREATE TABLE IF NOT EXISTS work_grant (
     FOREIGN KEY (work_id) REFERENCES work(work_id),
     FOREIGN KEY (funder_id) REFERENCES funder(funder_id)
 );
+<<<<<<< HEAD
 CREATE INDEX IF NOT EXISTS idx_work_grant_funder_id ON work_grant(funder_id);
 
 -- Work keyword
@@ -845,13 +1019,27 @@ CREATE INDEX IF NOT EXISTS idx_citation_cited_work_id ON citation(cited_work_id)
 -- =============================================================================
 
 -- Work title
+=======
+
+CREATE INDEX idx_work_grant_funder_id ON work_grant(funder_id);
+
+-- =============================================================================
+-- 文本内容表（可选，数据量很大）
+-- =============================================================================
+
+-- 著作标题
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS work_title (
     work_id BIGINT PRIMARY KEY,
     title TEXT NOT NULL,
     FOREIGN KEY (work_id) REFERENCES work(work_id)
 );
 
+<<<<<<< HEAD
 -- Work abstract
+=======
+-- 著作摘要
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS work_abstract (
     work_id BIGINT PRIMARY KEY,
     abstract TEXT NOT NULL,
@@ -859,6 +1047,7 @@ CREATE TABLE IF NOT EXISTS work_abstract (
 );
 
 -- =============================================================================
+<<<<<<< HEAD
 -- Aggregated Views
 -- =============================================================================
 
@@ -890,6 +1079,11 @@ CREATE INDEX IF NOT EXISTS idx_work_detail_pmid ON work_detail(pmid);
 -- =============================================================================
 
 -- Import log
+=======
+-- 导入日志表
+-- =============================================================================
+
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 CREATE TABLE IF NOT EXISTS import_log (
     log_id SERIAL PRIMARY KEY,
     entity_type VARCHAR(50) NOT NULL,
@@ -905,6 +1099,7 @@ CREATE TABLE IF NOT EXISTS import_log (
 );
 
 -- =============================================================================
+<<<<<<< HEAD
 XM|-- Missing Tables from CWTS (Added for Completeness)
 VS|-- =============================================================================
 
@@ -1131,4 +1326,7 @@ CREATE TABLE IF NOT EXISTS text_data (
 
 -- =============================================================================
 -- Schema Complete (88 tables total)
+=======
+-- 完成
+>>>>>>> 030c1013a259ed65e7e2208d96ad6e8624cc2bd8
 -- =============================================================================
