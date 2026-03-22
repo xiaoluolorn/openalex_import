@@ -397,7 +397,7 @@ def parse_work(data: dict) -> dict:
         "publication_date": data.get("publication_date"),
         "type": data.get("type"),
         "type_crossref": data.get("type_crossref"),
-        "language": data.get("language"),
+        "language": data.get("language", "")[:2] if data.get("language") else None,
         "is_paratext": data.get("is_paratext", False),
         "is_retracted": data.get("is_retracted", False),
         "is_oa": data.get("open_access", {}).get("is_oa", False)
@@ -689,8 +689,9 @@ def insert_batch(
         return len(batch)
     except Exception as e:
         logger.error(f"Batch insert error: {e}")
-        conn.rollback()
-        # Try individual inserts
+        conn.rollback()  # Rollback the failed batch transaction
+        
+        # Try individual inserts with proper transaction handling
         inserted = 0
         for record in batch:
             try:
@@ -702,10 +703,11 @@ def insert_batch(
                         ON CONFLICT ({conflict_key}) DO UPDATE SET {update_set}
                     """
                     cur.execute(query, record)
+                conn.commit()  # Commit each successful individual insert
                 inserted += 1
             except Exception as e2:
                 logger.warning(f"Individual insert failed: {e2}")
-        conn.commit()
+                conn.rollback()  # CRITICAL: Rollback failed transaction before continuing
         return inserted
 
 
